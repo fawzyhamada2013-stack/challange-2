@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة الألغاز الخماسية - 50 لغزاً 🏆🧸</title>
+    <style>
+        :root {
+            --primary: #4a148c;
+            --p1-color: #0288d1;
+            --p2-color: #f57c00;
+            --bg-gradient: linear-gradient(135deg, #0f021f 0%, #3b0d7a 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-color: #263238;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            padding: 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 { color: var(--primary); margin-bottom: 15px; font-size: 1.8rem; }
+        p { margin-bottom: 20px; font-size: 1.1rem; line-height: 1.6; color: #546e7a; }
+
+        .btn {
+            background: #6a1b9a;
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(106, 27, 154, 0.4);
+        }
+
+        .btn:hover { transform: scale(1.05); background: #4a148c; }
+        .btn:disabled { background: #b0bec5; cursor: not-allowed; box-shadow: none; }
+
+        .screen { display: none; }
+        .active { display: block; animation: fadeIn 0.4s ease-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .status-ribbon {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #eceff1;
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .timer-box { color: #d32f2f; font-size: 1.2rem; }
+        .level-badge { background: #37474f; color: white; padding: 3px 12px; border-radius: 20px; }
+
+        .scoreboard { display: flex; justify-content: space-around; margin-bottom: 15px; }
+        .player-score { font-size: 1.1rem; font-weight: bold; padding: 8px 20px; border-radius: 8px; min-width: 130px; }
+        .p1-box { color: white; background: var(--p1-color); }
+        .p2-box { color: white; background: var(--p2-color); }
+
+        .bears-arena {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .bear-container { display: flex; flex-direction: column; align-items: center; width: 120px; font-size: 3.5rem; transition: all 0.3s; user-select: none; }
+        .bear-label { font-size: 0.85rem; font-weight: bold; margin-top: 5px; }
+
+        .jump-happy { animation: jumpAnim 0.4s ease infinite alternate; }
+        @keyframes jumpAnim { 0% { transform: translateY(0); } 100% { transform: translateY(-30px) scale(1.15); } }
+
+        .sad-shake { animation: shakeAnim 0.4s ease infinite; }
+        @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+        .q-image { width: 100%; max-height: 150px; object-fit: contain; border-radius: 12px; margin: 10px 0; background: #f5f5f5; }
+
+        .game-zone { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+        .player-section { padding: 15px; border-radius: 15px; border: 2px dashed; position: relative; }
+        .p1-section { border-color: var(--p1-color); background: rgba(2, 136, 209, 0.02); }
+        .p2-section { border-color: var(--p2-color); background: rgba(245, 124, 0, 0.02); }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .option-btn { background: white; padding: 12px 5px; border: 2px solid #cfd8dc; border-radius: 10px; cursor: pointer; font-size: 0.95rem; font-weight: bold; }
+
+        .option-btn.selected-p1 { background: #b3e5fc !important; border-color: var(--p1-color) !important; }
+        .option-btn.selected-p2 { background: #ffe0b2 !important; border-color: var(--p2-color) !important; }
+
+        .player-status { font-size: 0.9rem; font-weight: bold; margin-top: 8px; min-height: 20px; }
+        .action-zone { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .progress-bar { width: 100%; height: 6px; background: #e0e0e0; border-radius: 5px; overflow: hidden; }
+        .progress-fill { height: 100%; background: #6a1b9a; width: 0%; transition: width 0.3s; }
+    </style>
+</head>
+<body>
+
+    <audio id="sound-correct" src="https://assets.mixkit.co/active_storage/sfx/2870/2870-84.wav" preload="auto"></audio>
+    <audio id="sound-wrong" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+    <audio id="sound-win" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-84.wav" preload="auto"></audio>
+
+    <div class="container">
+        
+        <div id="screen-welcome" class="screen active">
+            <h1>مسابقة الـ 50 لغزاً الكبرى 👥🧸</h1>
+            <p>مرحباً بكم! اللعبة تتكون من **5 مستويات مستقلة**، وكل مستوى يحتوي على **10 ألغاز متنوعة**. لديكم دقيقة واحدة فقط للإجابة على كل سؤال!</p>
+            <button class="btn" onclick="nextScreen('screen-welcome', 'screen-ready')">ابدأ المسابقة</button>
+        </div>
+
+        <div id="screen-ready" class="screen">
+            <h1>جاهزان لتكتشفا ذكاءكما؟ ✨</h1>
+            <p>⏱️ **الوقت الجديد:** دقيقة واحدة (60 ثانية) لكل لغز.<br>
+            يختار كل لاعب إجابته ثم تضغطان على زر "انتهت الإجابة.. جاوبني!".</p>
+            <button class="btn" onclick="startNewGame()">انطلقوا الآن!</button>
+        </div>
+
+        <div id="screen-game" class="screen">
+            <div class="status-ribbon">
+                <div class="level-badge" id="level-display">المستوى: 1</div>
+                <div id="question-number" style="font-weight:bold;">السؤال: 1 / 10</div>
+                <div class="timer-box" id="timer-display">الوقت المتبقي: 01:00</div>
+            </div>
+
+            <div class="scoreboard">
+                <div class="player-score p1-box" id="p1-score-txt">اللاعب 1: 0 ن</div>
+                <div class="player-score p2-box" id="p2-score-txt">اللاعب 2: 0 ن</div>
+            </div>
+
+            <div class="bears-arena">
+                <div class="bear-container" id="bear-p1"><span id="bear-p1-emoji">🐨</span></div>
+                <div id="feedback-text" style="font-weight: bold; font-size: 1.1rem; flex-grow: 1;">حددوا إجاباتكم ثم اضغطوا زر التحكيم!</div>
+                <div class="bear-container" id="bear-p2"><span id="bear-p2-emoji">🧸</span></div>
+            </div>
+
+            <h2 id="question-text" style="font-size: 1.2rem; margin-bottom: 5px;">نص اللغز يظهر هنا</h2>
+            <img id="question-image" class="q-image" src="" alt="صورة اللغز" style="display: none;">
+
+            <div class="game-zone">
+                <div class="player-section p1-section">
+                    <div class="options-grid" id="p1-options"></div>
+                    <div class="player-status" id="p1-status-msg" style="color:var(--p1-color)">لم يختر بعد...</div>
+                </div>
+                <div class="player-section p2-section">
+                    <div class="options-grid" id="p2-options"></div>
+                    <div class="player-status" id="p2-status-msg" style="color:var(--p2-color)">لم يختر بعد...</div>
+                </div>
+            </div>
+            
+            <div class="action-zone">
+                <button class="btn" id="submit-btn" onclick="evaluateAnswers()" style="background:#2e7d32" disabled>انتهت الإجابة.. جاوبني! 🚀</button>
+                <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+        </div>
+
+        <div id="screen-next-level" class="screen">
+            <h1 style="color: #2e7d32;">تهانينا! اكتمل المستوى 🎉</h1>
+            <p id="level-transition-msg" style="font-size: 1.3rem; font-weight: bold;"></p>
+            <button class="btn" id="next-level-btn" onclick="goToNextLevel()">انتقل إلى المستوى التالي ➡️</button>
+        </div>
+
+        <div id="screen-result" class="screen">
+            <h1>نهاية الملحمة الكبرى! 🏆</h1>
+            <p id="winner-text" style="font-size: 1.6rem; font-weight: bold; color: #2e7d32;"></p>
+            <p id="final-summary" style="font-size: 1.2rem; margin-bottom: 25px;"></p>
+            <button class="btn" onclick="nextScreen('screen-result', 'screen-welcome')">لعب مجدداً 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        // مصفوفة الـ 50 سؤالاً مقسمة إلى 5 مستويات (10 أسئلة لكل مستوى)
+        const allLevelsQuestions = {
+            1: [
+                { question: "م1-س1: شيء يحك رأسه لكي يشتعل ويفيدك؟", image: "", options: ["عود الثقاب", "الشمعة", "المصباح", "القلم"], answer: "عود الثقاب" },
+                { question: "م1-س2: كم عدد المثلثات في هذا النشاط الهندسي البصري؟", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop", options: ["5", "9", "12", "15"], answer: "12" },
+                { question: "م1-س3: ما هو الشيء الذي تملكه ويستخدمه الآخرون أكثر منك؟", image: "", options: ["اسمك", "هاتفك", "مالك", "سيارتك"], answer: "اسمك" },
+                { question: "م1-س4: كلمة من 4 حروف إذا حذفت أول حرفين أصبحت اسم دولة؟", image: "", options: ["دمشق", "تونس", "البحرين", "الكويت"], answer: "دمشق" },
+                { question: "م1-س5: ما هو الشيء الذي يكتب ولا يقرأ؟", image: "", options: ["القلم", "الكتاب", "الأعمى", "الرسالة"], answer: "القلم" },
+                { question: "م1-س6: ما هو الشيء الذي تراه في الليل 3 مرات وفي النهار مرة واحدة؟", image: "", options: ["حرف اللام", "القمر", "الظل", "حرف الميم"], answer: "حرف اللام" },
+                { question: "م1-س7: له رأس ولا يملك عيناً، ولها عين ولا تملك رأساً، فما هما؟", image: "", options: ["الدبوس والإبرة", "القلم والكتاب", "الباب والمفتاح", "الجبل والنهر"], answer: "الدبوس والإبرة" },
+                { question: "م1-س8: شيء يمشي ويقف وليس له أرجل؟", image: "", options: ["الساعة", "الماء", "الرياح", "السحاب"], answer: "الساعة" },
+                { question: "م1-س9: ما هو الشيء الذي ينبض بلا قلب؟", image: "", options: ["الساعة", "البحر", "المحرك", "الهاتف"], answer: "الساعة" },
+                { question: "م1-س10: ما هو الشيء الذي يوجد في وسط باريس؟", image: "", options: ["حرف الراء", "برج إيفل", "المتاحف", "نهر السين"], answer: "حرف الراء" }
+            ],
+            2: [
+                { question: "م2-س1: يتحرك بلا أرجل ويبكي بلا أعين؟", image: "", options: ["السحاب", "الرياح", "السمك", "المطر"], answer: "السحاب" },
+                { question: "م2-س2: أكمل النمط الحسابي المزدوج التالي: 2، 4، 8، 16، ؟", image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=500&auto=format&fit=crop", options: ["20", "24", "32", "40"], answer: "32" },
+                { question: "م2-س3: يملك أسناناً وفيرة ولكنه لا يعض أبداً؟", image: "", options: ["المشط", "المنشار", "المفتاح", "المقص"], answer: "المشط" },
+                { question: "م2-س4: ما هو الكائن الذي يشم بلسانه؟", image: "", options: ["الأفعى", "الكلب", "الأسد", "التمساح"], answer: "الأفعى" },
+                { question: "م2-س5: ما هو الشيء الذي إذا غليته تجمد؟", image: "", options: ["البيض", "الماء", "الحليب", "الزيت"], answer: "البيض" },
+                { question: "م2-س6: أخت خالك وليست خالتك، فمن هي؟", image: "", options: ["أمي", "جدتي", "عمي", "أختي"], answer: "أمي" },
+                { question: "م2-س7: ما هو الشيء الذي يقرصك ولا تراه؟", image: "", options: ["الجوع", "الهواء", "البرد", "الكهرباء"], answer: "الجوع" },
+                { question: "م2-س8: بيت ليس له أبواب ولا نوافذ؟", image: "", options: ["بيت الشعر", "بيت النمل", "القبر", "المتاهة"], answer: "بيت الشعر" },
+                { question: "م2-س9: ما هو الشيء الذي يزداد حجماً كلما أخذت منه؟", image: "", options: ["الحفرة", "العمر", "المال", "العلم"], answer: "الحفرة" },
+                { question: "م2-س10: أين يقع البحر الذي لا يوجد به ماء؟", image: "", options: ["على الخريطة", "في الفضاء", "في المريخ", "في الخيال"], answer: "على الخريطة" }
+            ],
+            3: [
+                { question: "م3-س1: علمياً، عند امتزاج الضوء الأحمر والأخضر ما اللون الناتج؟", image: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500&auto=format&fit=crop", options: ["أزرق", "أصفر", "بنفسجي", "أبيض"], answer: "أصفر" },
+                { question: "م3-س2: خمسة أشقاء في غرفة: أحمد يقرأ، خالد يلعب الشطرنج، علي يطبخ، سامي ينظف. ماذا يفعل الخامس؟", image: "", options: ["يلعب الشطرنج مع خالد", "يساعد علي", "ينام بسلام", "يشاهد التلفاز"], answer: "يلعب الشطرنج مع خالد" },
+                { question: "م3-س3: ما هو الشيء الذي يملأ الغرفة دون أن يشغل مساحة؟", image: "", options: ["النور", "الهواء", "الصوت", "العطر"], answer: "النور" },
+                { question: "م3-س4: كم عدد أشهر السنة التي تحتوي على 28 يوماً؟", image: "", options: ["شهر واحد", "كل الأشهر", "6 أشهر", "لا يوجد"], answer: "كل الأشهر" },
+                { question: "م3-س5: ابن أمك وابن أبيك، وليس بأختك ولا بأخيك، فمن هو؟", image: "", options: ["أنت", "ابن عمك", "خالك", "صديقك"], answer: "أنت" },
+                { question: "م3-س6: ما هو الشيء الذي إذا أكلت نصفه تموت، وإذا أكلته كله لا يصيبك مكروه؟", image: "", options: ["السمسم", "التفاح", "الموز", "البرتقال"], answer: "السمسم" },
+                { question: "م3-س7: كائن ينام مرتاداً حذاءه ولا يفارقه؟", image: "", options: ["الحصان", "الكلب", "القط", "الأسد"], answer: "الحصان" },
+                { question: "م3-س8: ما هو الشيء الذي يدور حول البيت دون أن يتحرك؟", image: "", options: ["الجدار / السور", "الطريق", "الهواء", "الظل"], answer: "الجدار / السور" },
+                { question: "م3-س9: يمشى على أربع في الصباح، وعلى اثنتين في الظهر، وعلى ثلاث في المساء؟", image: "", options: ["الإنسان", "الحيوان", "الوقت", "الشمس"], answer: "الإنسان" },
+                { question: "م3-س10: ما هو القفص الذي لا يحجز بداخله طيراً ولا حيواناً؟", image: "", options: ["القفص الصدري", "قفص الاتهام", "قفص الملابس", "قفص الفاكهة"], answer: "القفص الصدري" }
+            ],
+            4: [
+                { question: "م4-س1: في نشاط كتل الميزان التحليلي: أي الأشكال يمثل الوزن الأثقل؟", image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500&auto=format&fit=crop", options: ["المربع الأزرق", "الدائرة الحمراء", "المثلث الأصفر", "الجميع متساوٍ"], answer: "الدائرة الحمراء" },
+                { question: "م4-س2: شيء يتحدث بجميع لغات الأرض المتاحة، وهو مجرد صدى؟", image: "", options: ["صدى الصوت", "الكتاب", "المرآة", "الهاتف"], answer: "صدى الصوت" },
+                { question: "م4-س3: ما هو الشيء الذي يولد كبيراً ويموت صغيراً؟", image: "", options: ["الشمعة", "الإنسان", "القلم", "الحفرة"], answer: "الشمعة" },
+                { question: "م4-س4: كم عدد كلي المجموع التالي للحساب السريع: $5 + 5 \times 5 - 5$؟", image: "", options: ["25", "45", "20", "0"], answer: "25" },
+                { question: "م4-س5: دولة عربية إذا قرأتها من اليسار لليمين لا يتغير اسمها؟", image: "", options: ["ليبيا", "مصر", "تونس", "عمان"], answer: "ليبيا" },
+                { question: "م4-س6: ما هو الشيء الذي له أسنان كثيرة ولكنه لا يعض؟", image: "", options: ["المشط", "المنشار", "العجلة", "المفتاح"], answer: "المشط" },
+                { question: "م4-س7: ما هو الشيء المليء بالثقوب ولكنه يحتفظ بالماء؟", image: "", options: ["الإسفنج", "المنخل", "الفخار", "القماش"], answer: "الإسفنج" },
+                { question: "م4-س8: ترميه كلما احتجت إليه، وتجمعه إذا استغنيت عنه؟", image: "", options: ["صنارة الصيد / المخطاف", "المال", "المظلة", "الحبل"], answer: "صنارة الصيد / المخطاف" },
+                { question: "م4-س9: يسير أمامك دائماً ولكنك لا تستطيع اللحاق به؟", image: "", options: ["المستقبل", "الظل", "الهواء", "القطار"], answer: "المستقبل" },
+                { question: "م4-س10: كم عدد العظام في جسم الإنسان البالغ علمياً؟", image: "", options: ["206 عظمة", "300 عظمة", "150 عظمة", "210 عظمة"], answer: "206 عظمة" }
+            ],
+            5: [
+                { question: "م5-س1: توازن جبري وحسابي: إذا كانت قيمة المعادلة $3x = 15$، فما قيمة $x$؟", image: "", options: ["3", "5", "10", "15"], answer: "5" },
+                { question: "م5-س2: ما هو العنصر الكيميائي السائل في درجة حرارة الغرفة ويستخدم في موازين الحرارة؟", image: "", options: ["الزئبق", "الحديد", "البروم", "النحاس"], answer: "الزئبق" },
+                { question: "م5-س3: يملك بحاراً بلا ماء، ومدناً بلا مبانٍ، وجبالاً بلا صخور، فما هو؟", image: "", options: ["الخريطة", "الفضاء", "الكتاب", "العقل"], answer: "الخريطة" },
+                { question: "م5-س4: ما هو الكوكب الأقرب إلى الشمس في مجموعتنا الشمسية؟", image: "", options: ["عطارد", "الزهرة", "المريخ", "المشتري"], answer: "عطارد" },
+                { question: "م5-س5: ما هو الشيء الذي يرتفع ولا ينخفض أبداً؟", image: "", options: ["العمر", "الدرج", "الدخان", "البالون"], answer: "العمر" },
+                { question: "م5-س6: ما هي أطول سورة في القرآن الكريم؟", image: "", options: ["البقرة", "آل عمران", "النساء", "المائدة"], answer: "البقرة" },
+                { question: "م5-س7: ما هو الغاز الأساسي الذي يمتصه النبات لإنتاج الغذاء عبر البناء الضوئي؟", image: "", options: ["ثاني أكسيد الكربون", "الأكسجين", "النيتروجين", "الهيدروجين"], answer: "ثاني أكسيد الكربون" },
+                { question: "م5-س8: تملك أربع أرجل ولكنها لا تستطيع المشي؟", image: "", options: ["الطاولة / الطقطوقة", "القطة", "الساعة", "السيارة"], answer: "الطاولة / الطقطوقة" },
+                { question: "م5-س9: ما هي عاصمة جمهورية مصر العربية؟", image: "", options: ["القاهرة", "الإسكندرية", "الجيزة", "الأقصر"], answer: "القاهرة" },
+                { question: "م5-س10: ما هي القارة الأكبر مساحة على كوكب الأرض؟", image: "", options: ["آسيا", "أفريقيا", "أوروبا", "أمريكا الشمالية"], answer: "آسيا" }
+            ]
+        };
+
+        let currentLevel = 1;
+        let currentQuestionIdxOfLevel = 0;
+        let globalQuestionCount = 0;
+        
+        let p1Score = 0;
+        let p2Score = 0;
+        let p1Selected = null;
+        let p2Selected = null;
+        let canChoose = true;
+        
+        let countdownTimer = null;
+        let timeLeft = 60; // دقيقة واحدة بالثواني
+
+        const p1Keys = ['w', 'a', 's', 'd'];
+        const p2Keys = ['ArrowUp', 'ArrowRight', 'ArrowDown', 'ArrowLeft'];
+
+        function nextScreen(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            document.getElementById(nextId).classList.add('active');
+        }
+
+        function startNewGame() {
+            currentLevel = 1;
+            currentQuestionIdxOfLevel = 0;
+            globalQuestionCount = 0;
+            p1Score = 0;
+            p2Score = 0;
+            updateScoreboard();
+            nextScreen('screen-ready', 'screen-game');
+            showQuestion();
+        }
+
+        function updateScoreboard() {
+            document.getElementById('p1-score-txt').innerText = `اللاعب 1: ${p1Score} ن`;
+            document.getElementById('p2-score-txt').innerText = `اللاعب 2: ${p2Score} ن`;
+        }
+
+        function startTimer() {
+            clearInterval(countdownTimer);
+            timeLeft = 60;
+            updateTimerDisplay();
+            
+            countdownTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(countdownTimer);
+                    evaluateAnswers();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const seconds = timeLeft.toString().padStart(2, '0');
+            document.getElementById('timer-display').innerText = `الوقت المتبقي: 00:${seconds}`;
+        }
+
+        function showQuestion() {
+            canChoose = true;
+            p1Selected = null;
+            p2Selected = null;
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('p1-status-msg').innerText = "لم يختر بعد...";
+            document.getElementById('p2-status-msg').innerText = "لم يختر بعد...";
+            document.getElementById('feedback-text').innerText = "حددوا إجاباتكم ثم اضغطوا زر التحكيم!";
+            
+            resetBearEffects();
+
+            const qData = allLevelsQuestions[currentLevel][currentQuestionIdxOfLevel];
+            document.getElementById('level-display').innerText = `المستوى: ${currentLevel} / 5`;
+            document.getElementById('question-number').innerText = `السؤال: ${currentQuestionIdxOfLevel + 1} / 10`;
+            document.getElementById('question-text').innerText = qData.question;
+            
+            const imgElement = document.getElementById('question-image');
+            if (qData.image) {
+                imgElement.src = qData.image;
+                imgElement.style.display = "block";
+            } else {
+                imgElement.style.display = "none";
+            }
+
+            generateOptions(qData.options, 'p1-options', 1);
+            generateOptions(qData.options, 'p2-options', 2);
+
+            const progressPercent = ((currentQuestionIdxOfLevel) / 10) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+            
+            startTimer();
+        }
+
+        function generateOptions(optionsArr, containerId, playerNum) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = "";
+            optionsArr.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.id = `p${playerNum}-opt-${index}`;
+                btn.innerText = opt;
+                btn.onclick = () => selectOption(index, playerNum);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(index, playerNum) {
+            if (!canChoose) return;
+            const optionsArr = allLevelsQuestions[currentLevel][currentQuestionIdxOfLevel].options;
+            
+            if (playerNum === 1) {
+                p1Selected = optionsArr[index];
+                document.getElementById('p1-status-msg').innerText = "✅ تم الاختيار!";
+                for(let i=0; i<4; i++) document.getElementById(`p1-opt-${i}`).classList.remove('selected-p1');
+                document.getElementById(`p1-opt-${index}`).classList.add('selected-p1');
+            } else {
+                p2Selected = optionsArr[index];
+                document.getElementById('p2-status-msg').innerText = "✅ تم الاختيار!";
+                for(let i=0; i<4; i++) document.getElementById(`p2-opt-${i}`).classList.remove('selected-p2');
+                document.getElementById(`p2-opt-${index}`).classList.add('selected-p2');
+            }
+
+            if (p1Selected !== null && p2Selected !== null) {
+                document.getElementById('submit-btn').disabled = false;
+            }
+        }
+
+        function evaluateAnswers() {
+            clearInterval(countdownTimer);
+            canChoose = false;
+            document.getElementById('submit-btn').disabled = true;
+
+            const qData = allLevelsQuestions[currentLevel][currentQuestionIdxOfLevel];
+            const correctAnswer = qData.answer;
+            const feedbackText = document.getElementById('feedback-text');
+            
+            const bear1 = document.getElementById('bear-p1');
+            const bear2 = document.getElementById('bear-p2');
+            const bear1Emoji = document.getElementById('bear-p1-emoji');
+            const bear2Emoji = document.getElementById('bear-p2-emoji');
+
+            const isP1Correct = (p1Selected === correctAnswer);
+            const isP2Correct = (p2Selected === correctAnswer);
+
+            colorFinalAnswers(correctAnswer);
+
+            if (isP1Correct && isP2Correct) {
+                document.getElementById('sound-correct').play();
+                p1Score++; p2Score++;
+                feedbackText.innerText = "🎉 رائع!! اللاعبان صح والدباديب سعيدة!";
+                bear1.classList.add('jump-happy'); bear1Emoji.innerText = "🐨🕺";
+                bear2.classList.add('jump-happy'); bear2Emoji.innerText = "🧸🕺";
+            } 
+            else if (isP1Correct && !isP2Correct) {
+                document.getElementById('sound-correct').play();
+                p1Score++;
+                feedbackText.innerText = `🔵 لاعب 1 صح! لاعب 2 غلط.`;
+                bear1.classList.add('jump-happy'); bear1Emoji.innerText = "🐨🕺";
+                bear2.classList.add('sad-shake'); bear2Emoji.innerText = "😭";
+            } 
+            else if (!isP1Correct && isP2Correct) {
+                document.getElementById('sound-correct').play();
+                p2Score++;
+                feedbackText.innerText = `🟠 لاعب 2 صح! لاعب 1 غلط.`;
+                bear2.classList.add('jump-happy'); bear2Emoji.innerText = "🧸🕺";
+                bear1.classList.add('sad-shake'); bear1Emoji.innerText = "😭";
+            } 
+            else {
+                document.getElementById('sound-wrong').play();
+                feedbackText.innerText = `❌ كلاهما أخطأ! الحل: [ ${correctAnswer} ]`;
+                bear1.classList.add('sad-shake'); bear1Emoji.innerText = "😰";
+                bear2.classList.add('sad-shake'); bear2Emoji.innerText = "😰";
+            }
+
+            updateScoreboard();
+
+            setTimeout(() => {
+                currentQuestionIdxOfLevel++;
+                if (currentQuestionIdxOfLevel < 10) {
+                    showQuestion();
+                } else {
+                    // انتهاء الـ 10 أسئلة للمستوى الحالي
+                    handleLevelCompletion();
+                }
+            }, 2500);
+        }
+
+        function colorFinalAnswers(correctAnswer) {
+            const optionsArr = allLevelsQuestions[currentLevel][currentQuestionIdxOfLevel].options;
+            optionsArr.forEach((opt, index) => {
+                const btn1 = document.getElementById(`p1-opt-${index}`);
+                const btn2 = document.getElementById(`p2-opt-${index}`);
+                if (opt === correctAnswer) {
+                    if(btn1) btn1.style.background = "#a5d6a7";
+                    if(btn2) btn2.style.background = "#a5d6a7";
+                } else {
+                    if (p1Selected === opt) btn1.style.background = "#ef9a9a";
+                    if (p2Selected === opt) btn2.style.background = "#ef9a9a";
+                }
+            });
+        }
+
+        function handleLevelCompletion() {
+            if (currentLevel < 5) {
+                document.getElementById('level-transition-msg').innerText = `لقد أنهيتم المستوى ${currentLevel} بنجاح! النتيجة الحالية: لاعب 1 (${p1Score} ن) | لاعب 2 (${p2Score} ن).`;
+                nextScreen('screen-game', 'screen-next-level');
+            } else {
+                endGame();
+            }
+        }
+
+        function goToNextLevel() {
+            currentLevel++;
+            currentQuestionIdxOfLevel = 0;
+            nextScreen('screen-next-level', 'screen-game');
+            showQuestion();
+        }
+
+        function resetBearEffects() {
+            const bear1 = document.getElementById('bear-p1');
+            const bear2 = document.getElementById('bear-p2');
+            bear1.className = "bear-container";
+            bear2.className = "bear-container";
+            document.getElementById('bear-p1-emoji').innerText = "🐨";
+            document.getElementById('bear-p2-emoji').innerText = "🧸";
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (!canChoose) return;
+            const p1Index = p1Keys.indexOf(e.key.toLowerCase());
+            if (p1Index !== -1) selectOption(p1Index, 1);
+
+            const p2Index = p2Keys.indexOf(e.key);
+            if (p2Index !== -1) selectOption(p2Index, 2);
+        });
+
+        function endGame() {
+            document.getElementById('sound-win').play();
+            nextScreen('screen-game', 'screen-result');
+            
+            const winnerText = document.getElementById('winner-text');
+            const finalSummary = document.getElementById('final-summary');
+            
+            finalSummary.innerText = `النتيجة الموثقة النهائية للـ 50 لغزاً: لاعب 1 (${p1Score} نقاط) ضد لاعب 2 (${p2Score} نقاط).`;
+            
+            if (p1Score > p2Score) {
+                winnerText.innerText = "🏆 مبروك الفوز بالبطولة الكبرى للاعب الأول 🐨!";
+            } else if (p2Score > p1Score) {
+                winnerText.innerText = "🏆 مبروك الفوز بالبطولة الكبرى للاعب الثاني 🧸!";
+            } else {
+                winnerText.innerText = "🤝 تعادل تاريخي مطلق بعد 50 مواجهة ذهنية!";
+            }
+        }
+    </script>
+</body>
+</html>
